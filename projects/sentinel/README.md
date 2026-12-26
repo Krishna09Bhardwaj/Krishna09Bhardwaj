@@ -11,6 +11,48 @@ A restaurant expects ₹460 after fees. The delivery platform pays ₹340. **Sho
 
 *12-second simulated walkthrough · Fictional amounts · No live transactions*
 
+### Try it · What would you do with the ₹120 difference?
+
+<details>
+<summary>🟢 &nbsp; Accept the deduction</summary>
+
+**₹340 received · ₹120 still unexplained**
+
+The arithmetic balances. The refund reason is missing. Accepting now could leave the merchant short.
+
+</details>
+
+<details>
+<summary>🔎 &nbsp; Inspect the refund evidence</summary>
+
+**₹460 expected − ₹120 refund = ₹340 received**
+
+Choose a fictional evidence record to see how the decision changes.
+
+<details>
+<summary>📄 &nbsp; A missing item worth ₹120 is documented</summary>
+
+✅ **Reconciled** · ₹340 due · ₹340 received · ₹0 outstanding
+
+</details>
+
+<details>
+<summary>📄 &nbsp; The platform reversed the refund but kept the deduction</summary>
+
+🟠 **Prepare a dispute** · ₹460 due · ₹340 received · ₹120 outstanding
+
+Attach the reversal record and settlement line for review.
+
+</details>
+</details>
+
+<details>
+<summary>🚩 &nbsp; Flag fraud immediately</summary>
+
+**Insufficient evidence.** A delivered order can still have a missing item. Inspect the refund evidence before escalating.
+
+</details>
+
 <details>
 <summary><strong>Would you dispute it? Open the review note</strong></summary>
 
