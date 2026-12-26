@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Krishna Bhardwaj • Interactive projects</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,#172947,transparent 58%),#080f1c;color:#f2f7ff;font:16px/1.5 system-ui,sans-serif;min-height:100vh;--accent:#63e8c2;--dim:#a9bad1}main{max-width:1080px;margin:auto;padding:32px 24px}header,nav,.line,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}small,label,footer{color:var(--dim)}.mono,label{font:600 12px/1.6 monospace;letter-spacing:1.5px;text-transform:uppercase}.mono{color:var(--accent)}header{border-bottom:1px solid #293951;padding-bottom:20px}nav{justify-content:start;margin:34px 0 22px}button{border:1px solid #3a4b65;background:#152238;color:inherit;padding:12px 18px;font:600 15px system-ui;cursor:pointer;border-radius:10px;transition:.2s}button:hover{border-color:var(--accent);transform:translateY(-2px)}button[aria-pressed=true],.go{background:var(--accent);color:#091729;border-color:transparent}button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}h1{font-size:clamp(31px,5vw,56px);letter-spacing:-.05em;line-height:1.09;margin:0 0 12px}p{color:var(--dim);margin:0 0 24px}.grid{display:grid;grid-template-columns:1.18fr 1fr;gap:16px}article{background:#111d30;border:1px solid #2a3b54;padding:clamp(18px,3vw,32px);border-radius:20px;min-width:0}.amount{font-size:44px;letter-spacing:-2px;font-weight:650;font-variant-numeric:tabular-nums}input{width:100%;accent-color:var(--accent);margin:16px 0 24px;cursor:pointer}.bar{height:14px;background:#31405b;border-radius:12px;margin:8px 0 24px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);transition:width .25s;border-radius:12px}.options{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 20px}.options button{flex:auto}.result{padding:18px;border:1px solid #354968;border-radius:14px;background:#0b1628;margin-top:16px}.result strong{display:block;color:var(--accent);font-size:21px;margin-bottom:6px}.result span{color:#c8d5e8}.bubble{background:#253554;padding:13px 17px;margin:12px 0;border-radius:15px 15px 15px 2px;width:fit-content;max-width:94%}.mine{background:#443767;margin-left:auto;border-radius:15px 15px 2px 15px}.bubble small{display:block;font-size:11px;letter-spacing:1px;margin-bottom:4px;color:#e7dfff}.log{padding:13px 0;border-bottom:1px solid #31405b;font:14px/1.4 monospace}.log b{color:var(--accent)}footer{font-size:13px;margin-top:24px}#watch{margin-left:auto;background:transparent;color:var(--accent)}[hidden]{display:none!important}@media(max-width:740px){.grid{grid-template-columns:1fr}main{padding:18px 14px}button{padding:10px 12px}nav{gap:6px;margin-top:22px}.amount{font-size:36px}#watch{margin:0}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<main><header><b>Krishna Bhardwaj</b><span class="mono">Interactive portfolio / 02 projects</span></header>
+<nav><button id="one">01 Sentinel</button><button id="two">02 Sahayak</button><button id="watch">▶ Play both demos</button></nav>
+<section id="money"><h1>Does the payout add up?</h1><p>Change the restaurant payout, then check whether a refund explains the difference.</p>
+<div class="grid"><article><div class="line"><label for="paid">Payout received</label><button id="reset">Reset</button></div>
+<div class="amount" id="cash"></div><input type="range" min="0" max="460" value="340" step="10" id="paid">
+<div class="line">Expected after fees <b>₹460</b></div><div class="bar"><i></i></div>
+<div class="line">Received <b id="received"></b></div><div class="bar"><i id="fill" style="background:#87afff"></i></div>
+<div class="line"><label>Difference</label><b id="gap"></b></div></article>
+<article><label>Refund evidence</label><div class="options" id="evidence"><button>Unknown</button><button>₹120 valid</button><button>Reversed</button></div>
+<label>Outstanding balance</label><div class="amount" id="due"></div><div class="result" aria-live="polite"><strong id="flag"></strong><span id="reason"></span></div></article></div></section>
+<section id="voice" hidden><h1>Can the agent book the wrong slot?</h1><p>Change the time, try an outdated request, then confirm your appointment.</p><div class="grid"><article><div class="line"><label>Clinic call · Hinglish</label><button id="again">Restart</button></div><div id="dialog" aria-live="polite"></div><div class="options" id="actions"></div></article>
+<article><label>Booking service</label><div id="trace"></div><div class="result" aria-live="polite"><strong id="saved"></strong><span id="explain"></span></div></article></div></section>
+<footer><span>Interactive simulation · Fictional data · No live models, payments or bookings</span><a id="notes" target="_blank" rel="noopener">View technical notes ↗</a></footer></main>
+<script>
+const $=id=>document.getElementById(id),txt=(id,v)=>$(id).textContent=v,press=(el,x)=>el.setAttribute('aria-pressed',String(x))
+let evidence=0,timer=null,voice=false,slot=10,done=false
+function show(v){voice=v;$('voice').hidden=!v;$('money').hidden=v;press($('one'),!v);press($('two'),v);document.body.style.setProperty('--accent',v?'#c8acff':'#63e8c2');$('notes').href='https://github.com/Krishna09Bhardwaj/Krishna09Bhardwaj/blob/main/projects/'+(v?'sahayak':'sentinel')+'/README.md'}
+function calc(e=evidence){
+evidence=e;let n=Number($('paid').value),gap=460-n,b=gap-(e===1?120:0),unk=e===0&&gap>0
+Array.from($('evidence').children).forEach((el,i)=>press(el,i===e))
+txt('cash','₹'+n);txt('received','₹'+n);$('fill').style.width=n/4.6+'%';txt('gap','₹'+gap)
+txt('due',unk?'Pending':(b<0?'−':'')+'₹'+Math.abs(b))
+txt('flag',unk?'Check the refund record':b===0?'Reconciled':b<0?'Check excess payment':e===2?'Prepare a dispute':'Review remaining difference')
+txt('reason',unk?'₹'+gap+' is unexplained. A delivery receipt alone cannot rule out a valid refund.':b===0?'The recorded payout matches the amount due.':b<0?'The payout exceeds the adjusted amount by ₹'+(-b)+'. Verify the refund entry.':(e===2?'The reversed refund cannot justify a deduction. ':'After the ₹120 refund, ' )+'₹'+b+' remains outstanding.')
+}
+function bubble(who,v){let el=document.createElement('div');el.className=who==='YOU'?'bubble mine':'bubble';el.innerHTML='<small>'+who+'</small>'+v;$('dialog').append(el)}
+function log(v){let el=document.createElement('div');el.className='log';el.innerHTML='<b>0'+($('trace').children.length+1)+'</b> &nbsp;'+v;$('trace').append(el)}
+function state(a,b){txt('saved',a);txt('explain',b)}
+function choices(items){$('actions').innerHTML='';items.forEach(([title,fn],i)=>{let el=document.createElement('button');el.textContent=title;el.onclick=fn;if(!i)el.className='go';$('actions').append(el)})}
+function start(){slot=10;done=false;$('dialog').innerHTML='';$('trace').innerHTML='';bubble('YOU','Kal subah ka slot milega?');bubble('SAHAYAK','Kal 10 baje available hai. Book kar doon?');log('10 AM available');state('0 bookings','Waiting for confirmation.');choices([['Switch to 11 AM',change],['Confirm 10 AM',confirmSlot],['Decline',decline]])}
+function change(){slot=11;bubble('YOU','Actually, 11 baje ho sakta hai?');bubble('SAHAYAK','11 baje available hai. Confirm karoon?');log('10 AM offer withdrawn');log('11 AM available');state('0 bookings','The new time needs fresh confirmation.');choices([['Try stale 10 AM request',stale],['Confirm 11 AM',confirmSlot],['Decline',decline]])}
+function stale(){if(slot!==10&&!done){log('Blocked · 10 AM ≠ 11 AM');state('Blocked · 0 bookings','The request used the old slot. Only 11 AM is on offer.');choices([['Confirm 11 AM',confirmSlot],['Decline',decline]])}}
+function confirmSlot(){if(done)return;done=true;bubble('YOU','Haan, '+slot+' baje.');bubble('SAHAYAK','Kal '+slot+' baje ki booking ho gayi.');log('Confirmed · '+slot+' AM');state('1 booking · '+slot+' AM','The confirmed time matches the current offer.');choices([['Try again',start]])}
+function decline(){done=true;bubble('YOU','Abhi nahi, thank you.');log('Declined');state('0 bookings','Both slots remain free.');choices([['Try again',start]])}
+function reset(){$('paid').value=340;calc(0)}
+function stop(){clearInterval(timer);timer=null;txt('watch','▶ Play both demos')}
+function play(){if(timer!==null)return stop();show(false);reset();txt('watch','Ⅱ Stop demo');let q=[()=>calc(1),()=>calc(2),()=>{show(true);start()},change,stale,confirmSlot,stop];timer=setInterval(()=>q.shift()(),2600)}
+$('one').onclick=()=>show(false);$('two').onclick=()=>show(true);$('watch').onclick=play;$('reset').onclick=reset;$('paid').oninput=()=>{stop();calc()};$('again').onclick=start
+Array.from($('evidence').children).forEach((el,i)=>el.onclick=()=>calc(i))
+document.addEventListener('click',e=>{if(e.target!==$('watch'))stop()},true)
+function openProject(){stop();show(location.hash==='#sahayak');reset();start()}
+window.addEventListener('hashchange',openProject)
+openProject()
+</script></html>
