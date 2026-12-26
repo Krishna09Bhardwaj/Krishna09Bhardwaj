@@ -11,6 +11,46 @@ A caller asks for a morning appointment. The agent offers 10 AM. Then the caller
 
 *12-second simulated walkthrough · Fictional dialogue · No patient data*
 
+### Try it · You’re the caller
+
+**Sahayak** &nbsp; “Kal 10 baje available hai. Book kar doon?”
+
+<details>
+<summary>🟢 &nbsp; “Haan, 10 baje.”</summary>
+
+✅ **10 AM confirmed** · One simulated booking
+
+</details>
+
+<details>
+<summary>🕚 &nbsp; “Actually, 11 baje ho sakta hai?”</summary>
+
+~~10 AM~~ → **11 AM offered** · No booking yet
+
+**Sahayak** &nbsp; “Kal 11 baje available hai. Confirm karoon?”
+
+<details>
+<summary>✅ &nbsp; “Haan, 11 baje.”</summary>
+
+**11 AM confirmed** · One simulated booking · 10 AM remains free
+
+</details>
+
+<details>
+<summary>🛡️ &nbsp; Test an outdated request for 10 AM</summary>
+
+**Blocked** · The requested time no longer matches the current offer. No booking was saved.
+
+</details>
+</details>
+
+<details>
+<summary>↩️ &nbsp; “Abhi nahi, thank you.”</summary>
+
+**No booking** · Both slots remain available.
+
+</details>
+
 <details>
 <summary><strong>Read the conversation and inspect the booking state</strong></summary>
 
