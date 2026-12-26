@@ -14,9 +14,7 @@ I also built and deployed [Conceptual Engine](https://github.com/Krishna09Bhardw
 
 ### [Sentinel ↗](https://github.com/Krishna09Bhardwaj/Krishna09Bhardwaj/blob/main/projects/sentinel/README.md)
 
-[![Simulated payout review for a restaurant](./projects/sentinel/demo.svg)](https://github.com/Krishna09Bhardwaj/Krishna09Bhardwaj/blob/main/projects/sentinel/README.md)
-
-**Fraud detection** · Why did a restaurant receive ₹120 less than expected? Follow a simulated payout from reconciliation to review.
+**Fraud detection** · Reconcile restaurant payouts and investigate suspicious deductions using explainable machine learning.
 
 `Python` `LightGBM` `SHAP`
 
@@ -26,8 +24,6 @@ I also built and deployed [Conceptual Engine](https://github.com/Krishna09Bhardw
 <td width="50%" valign="top">
 
 ### [Sahayak ↗](https://github.com/Krishna09Bhardwaj/Krishna09Bhardwaj/blob/main/projects/sahayak/README.md)
-
-[![Simulated voice booking with a change of time](./projects/sahayak/demo.svg)](https://github.com/Krishna09Bhardwaj/Krishna09Bhardwaj/blob/main/projects/sahayak/README.md)
 
 **Voice agents** · A caller changes their mind mid-conversation. See how the booking service checks the new time before saving it.
 
